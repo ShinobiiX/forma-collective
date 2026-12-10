@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FORMA Collective">
+  <rect width="64" height="64" fill="#F1EEE6"/>
+  <rect x="1" y="1" width="62" height="62" fill="none" stroke="#171717" stroke-width="2"/>
+  <path fill="#171717" d="M12 12h36v12h-2.6L44 20H26v8h12v-3h4v12h-4v-3H26v14h6v4H12v-4h4V20h-4v-8z"/>
+  <rect x="40" y="44" width="8" height="8" fill="#A83E32"/>
+</svg>

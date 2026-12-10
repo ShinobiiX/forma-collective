@@ -1,0 +1,128 @@
+.studioSection {
+  padding: var(--section-pad-y) var(--page-gutter);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color 600ms var(--ease-state);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.mediaCol {
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .mediaCol {
+    grid-column: 1 / span 8;
+  }
+}
+
+.imageFrame {
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-sand);
+  aspect-ratio: 16 / 10;
+}
+
+.image {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  transform: translateY(-6%);
+  will-change: transform;
+}
+
+.verticalCol {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .verticalCol {
+    grid-column: 9 / span 1;
+    display: flex;
+    justify-content: center;
+    padding-top: 0.75rem;
+  }
+}
+
+.verticalLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.cardCol {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .cardCol {
+    grid-column: 6 / span 7;
+    margin-top: -5rem;
+  }
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.bodyText {
+  margin: 0;
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 38rem;
+}
+
+.colophonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.colophonNote {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,298 @@
+.heroSection {
+  position: relative;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem) var(--page-gutter) clamp(4rem, 7vw, 7rem);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+/* Publication Masthead Row */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-hairline);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .masthead {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.mastIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+@media (min-width: 768px) {
+  .mastIntro {
+    grid-column: span 5;
+  }
+}
+
+.mastKicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.mastLead {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 24rem;
+}
+
+.mastDisciplines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (min-width: 768px) {
+  .mastDisciplines {
+    grid-column: 6 / span 4;
+  }
+}
+
+.mastLabel {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.mastDiscText {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.mastIssue {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .mastIssue {
+    grid-column: 10 / span 3;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+}
+
+.issueNum {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4vw, 4rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: var(--text-accent);
+}
+
+/* Asymmetric Cover Spread */
+.coverGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-top: clamp(2.25rem, 5vw, 3.75rem);
+  align-items: end;
+}
+
+@media (min-width: 1024px) {
+  .coverGrid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3rem;
+  }
+}
+
+.coverLeft {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+@media (min-width: 1024px) {
+  .coverLeft {
+    grid-column: span 7;
+  }
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.85rem, 6.8vw, 6.15rem);
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.headlineIndent {
+  display: block;
+  font-style: italic;
+  color: var(--text-accent);
+  padding-left: clamp(0.75rem, 4.5vw, 3.5rem);
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .actionRow {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+.ctaCol {
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 640px) {
+  .ctaCol {
+    grid-column: span 7;
+  }
+}
+
+.scrollCueCol {
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .scrollCueCol {
+    grid-column: span 5;
+    justify-content: flex-end;
+  }
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color var(--dur-fast) var(--ease-state);
+}
+
+.scrollCue:hover {
+  color: var(--text-accent);
+}
+
+.scrollArrow {
+  display: inline-flex;
+  animation: gentleFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* Right Zone: Physical Art Installation Still-Life */
+.coverRight {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  will-change: transform;
+}
+
+@media (min-width: 1024px) {
+  .coverRight {
+    grid-column: span 5;
+  }
+}
+
+.figure {
+  flex: 1;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.imageFrame {
+  overflow: hidden;
+  background-color: var(--bg-sand);
+  border: 1px solid var(--border-hairline);
+  aspect-ratio: 3 / 4;
+  position: relative;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  transition: transform var(--dur-image) var(--ease-editorial);
+}
+
+.imageFrame:hover .heroImage {
+  transform: scale(1.035);
+}
+
+.figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.figLeft {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.figRight {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.verticalCaption {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding-bottom: 2rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .verticalCaption {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollArrow {
+    animation: none;
+  }
+}

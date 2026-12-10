@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORMA® Collective — Experimental Editorial Identity Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-paper': '#F1EEE6',
+        'ink-black': '#171717',
+        'oxide-red': '#A83E32',
+        'pale-sand': '#D9D0C1',
+        'muted-olive': '#77765F',
+        'primary': '#171717',
+        'on-primary': '#F1EEE6',
+        'accent': '#A83E32',
+        'accent-text': '#A83E32',
+        'on-accent': '#F1EEE6',
+        'surface': '#F1EEE6',
+        'on-surface': '#171717',
+        'surface-container-lowest': '#F8F6F0',
+        'surface-container-low': '#E8E3D8',
+        'surface-container': '#D9D0C1',
+        'on-surface-variant': '#595846',
+        'outline': '#77765F',
+        'outline-variant': '#D9D0C1',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+        'sm': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '48px',
+        'section-sm': '64px',
+        'section-md': '96px',
+        'section-lg': '128px',
+        'page-margin': '24px',
+        'page-margin-lg': '48px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '90px', letterSpacing: '-2.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['44px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['34px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '240ms',
+        'image-hover': '700ms',
+        'menu-overlay': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'menu-overlay': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'menu-overlay': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .vertical-text {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    @keyframes staggerReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes clipReveal {
+      from { clip-path: inset(0 0 100% 0); }
+      to { clip-path: inset(0 0 0 0); }
+    }
+    .reveal-item {
+      animation: staggerReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .reveal-delay-1 { animation-delay: 80ms; }
+    .reveal-delay-2 { animation-delay: 180ms; }
+    .reveal-delay-3 { animation-delay: 280ms; }
+    .clip-reveal {
+      animation: clipReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item, .clip-reveal { animation: none !important; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent overflow-x-hidden">
+
+  <!-- Desktop Fixed Left Vertical Navigation Rail -->
+  <aside aria-label="Primary studio rail" class="hidden lg:flex fixed top-0 left-0 bottom-0 w-16 z-40 bg-surface border-r border-outline-variant flex-col items-center justify-between py-gutter-lg">
+    <!-- Scroll Progress Track -->
+    <div class="absolute top-0 right-0 w-0.5 h-full bg-outline-variant">
+      <div id="rail-progress" class="w-full bg-accent transition-transform duration-state-change" style="height: 18%;"></div>
+    </div>
+
+    <div class="flex flex-col items-center gap-gutter-lg">
+      <a href="#top" class="vertical-text font-headline text-headline-sm text-on-surface hover:text-accent transition-colors duration-state-change">
+        <span data-design-text-token="headline-sm">FORMA®</span>
+      </a>
+    </div>
+
+    <!-- Minimal Section Anchors -->
+    <nav aria-label="Section index" class="flex flex-col items-center gap-gutter-md">
+      <a href="#work" class="font-mono text-mono-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change" title="Work">01</a>
+      <a href="#services" class="font-mono text-mono-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change" title="Services">02</a>
+      <a href="#studio" class="font-mono text-mono-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change" title="Studio">03</a>
+      <a href="#contact" class="font-mono text-mono-sm text-on-surface-variant hover:text-accent transition-colors duration-state-change" title="Contact">04</a>
+    </nav>
+
+    <div class="flex flex-col items-center gap-gutter-lg">
+      <span data-design-text-token="mono-sm" class="vertical-text font-mono text-mono-sm text-on-surface-variant uppercase">
+        Independent Creative Studio
+      </span>
+      <button id="desktop-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open full-screen editorial menu" aria-expanded="false" aria-controls="editorial-menu-overlay" class="inline-flex items-center justify-center w-10 h-10 border border-outline-variant bg-surface text-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <span class="material-symbols-outlined text-body-lg">menu</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile / Tablet Compact Top Bar -->
+  <header class="lg:hidden sticky top-0 z-40 bg-surface border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      <a href="#top" class="font-headline text-headline-sm text-on-surface">
+        <span data-design-text-token="headline-sm">FORMA®</span>
+      </a>
+      <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Studio 001</span>
+    </div>
+
+    <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open full-screen editorial menu" aria-expanded="false" aria-controls="editorial-menu-overlay" class="inline-flex items-center justify-center w-10 h-10 border border-outline-variant bg-surface text-on-surface rounded-none transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <span class="material-symbols-outlined text-body-lg">menu</span>
+    </button>
+  </header>
+
+  <!-- Full-Screen Editorial Navigation Overlay -->
+  <div id="editorial-menu-overlay" role="dialog" aria-modal="true" aria-label="Editorial Navigation" class="hidden fixed inset-0 z-50 bg-primary text-on-primary flex flex-col justify-between p-page-margin md:p-page-margin-lg transition-opacity duration-menu-overlay ease-menu-overlay">
+    <div class="flex items-center justify-between border-b border-outline pb-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-primary">FORMA® Collective</span>
+        <span data-design-text-token="mono-sm" class="hidden sm:inline font-mono text-mono-sm text-pale-sand uppercase">Issue 001 — Index</span>
+      </div>
+      <button id="editorial-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center gap-gutter-sm border border-outline px-gutter-md py-gutter-sm text-on-primary hover:bg-accent hover:border-accent transition-colors duration-state-change">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase">Close</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav aria-label="Full-screen index" class="my-auto py-gutter-xl">
+      <ul class="flex flex-col divide-y divide-outline">
+        <li class="py-gutter-md">
+          <a href="#work" class="overlay-link flex items-baseline justify-between gap-gutter-md group">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary group-hover:text-pale-sand transition-colors duration-state-change">Identities in Other Forms</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pale-sand">01 / WORK</span>
+          </a>
+        </li>
+        <li class="py-gutter-md">
+          <a href="#services" class="overlay-link flex items-baseline justify-between gap-gutter-md group">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary group-hover:text-pale-sand transition-colors duration-state-change">What We Make Possible</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pale-sand">02 / SERVICES</span>
+          </a>
+        </li>
+        <li class="py-gutter-md">
+          <a href="#studio" class="overlay-link flex items-baseline justify-between gap-gutter-md group">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary group-hover:text-pale-sand transition-colors duration-state-change">Design Should Mean Something</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pale-sand">03 / STUDIO</span>
+          </a>
+        </li>
+        <li class="py-gutter-md">
+          <a href="#process" class="overlay-link flex items-baseline justify-between gap-gutter-md group">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary group-hover:text-pale-sand transition-colors duration-state-change">From Thought to Form</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pale-sand">04 / PROCESS</span>
+          </a>
+        </li>
+        <li class="py-gutter-md">
+          <a href="#contact" class="overlay-link flex items-baseline justify-between gap-gutter-md group">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-primary group-hover:text-pale-sand transition-colors duration-state-change">Let’s Make Something Matter</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pale-sand">05 / CONTACT</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md border-t border-outline pt-gutter-lg">
+      <a href="mailto:hello@forma.test" class="font-mono text-mono-sm text-on-primary hover:text-pale-sand transition-colors duration-state-change">
+        <span data-design-text-token="mono-sm">hello@forma.test</span>
+      </a>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-pale-sand uppercase">Available for select projects — 2026</span>
+    </div>
+  </div>
+
+  <!-- Main Content Shell (offset by 64px left rail on desktop) -->
+  <div id="top" class="min-h-[1024px] flex flex-col lg:pl-16" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <main class="flex-1">
+
+      <!-- 05. HERO — AN EXPERIMENTAL EDITORIAL COVER -->
+      <section aria-labelledby="hero-headline" class="px-page-margin md:px-page-margin-lg pt-gutter-xl pb-section-md md:pb-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto">
+
+          <!-- Top Publication Masthead Row -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg pb-gutter-xl border-b border-outline-variant items-start">
+            <div class="md:col-span-5 flex flex-col gap-gutter-xs reveal-item">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase">
+                FORMA® COLLECTIVE — JOURNAL &amp; STUDIO
+              </span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-sm text-pretty">
+                We shape ideas into identities. Through strategy, design and visual storytelling, we create distinctive worlds for brands with ambition.
+              </p>
+            </div>
+
+            <div class="md:col-span-4 md:col-start-6 flex flex-col gap-gutter-xs reveal-item reveal-delay-1">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">DISCIPLINES</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                Brand Strategy · Visual Identity · Art Direction · Packaging · Typography · Creative Systems
+              </span>
+            </div>
+
+            <div class="md:col-span-3 flex md:flex-col items-baseline md:items-end justify-between gap-gutter-xs reveal-item reveal-delay-2">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-accent-text leading-none tabular-nums">001</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">ISSUE / ARCHIVE 2026</span>
+            </div>
+          </div>
+
+          <!-- Asymmetric Cover Composition -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl pt-gutter-2xl items-end">
+
+            <!-- Left Zone: Enormous Asymmetric Headline + Inquiry Link -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-2xl">
+              <h1 id="hero-headline" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase reveal-item reveal-delay-1">
+                THE ART<br>
+                <span class="inline-block md:pl-gutter-2xl italic font-normal text-accent-text">OF GIVING</span><br>
+                FORM.
+              </h1>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg pt-gutter-lg border-t border-outline-variant items-center reveal-item reveal-delay-2">
+                <div class="sm:col-span-7">
+                  <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                    <span data-design-text-token="label-lg">Inquire for a project</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+                  </a>
+                </div>
+                <div class="sm:col-span-5 flex sm:justify-end">
+                  <a href="#work" class="inline-flex items-center gap-gutter-sm font-mono text-mono-sm text-on-surface-variant uppercase hover:text-accent-text transition-colors duration-state-change">
+                    <span data-design-text-token="mono-sm">Next: Selected Work</span>
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Zone: Physical Art Installation Still-Life + Vertical Caption -->
+            <div class="lg:col-span-5 flex items-end gap-gutter-md reveal-item reveal-delay-3" data-parallax="0.08">
+              <figure class="flex-1 flex flex-col gap-gutter-sm">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[3/4] clip-reveal">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyzpKrQUE_bf17mdzvDI3OaXelmSuSN6DCbIOXLi9wgF2Dy4jGwSA3mkMFVBvq0ly0du3aoD6_8xPSmGvm7cv72qGWZYjPAU6qhy6gjPxEzYGjQjqLEriVuUyu5yHb4xCTspZw05FvbeXgzVB_4E2AFZTAecDGIPD9hOedcQDM0syTVW-XcIH12PXohpMWqXbGOUEEEOazk3br6eSwzOaG4p19Eao4DY2ZYDL31lPnBxGUOzgBRr88NA" alt="Sculptural travertine and terracotta installation on a warm limestone plinth" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover hover:scale-[1.03]">
+                </div>
+                <figcaption class="flex items-center justify-between gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">PL. 01 — MATERIAL STUDY</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase">WARM PAPER / OXIDE</span>
+                </figcaption>
+              </figure>
+              <span data-design-text-token="mono-sm" class="hidden sm:block vertical-text font-mono text-mono-sm text-on-surface-variant uppercase pb-gutter-xl">
+                INSTALLATION ARCHIVE NO. 001
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. SELECTED WORK — EDITORIAL PORTFOLIO -->
+      <section id="work" aria-labelledby="work-heading" class="px-page-margin md:px-page-margin-lg py-section-md md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto">
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end mb-section-md">
+            <div class="lg:col-span-8">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase block mb-gutter-sm">01 — SELECTED WORK</span>
+              <h2 id="work-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance">
+                Identities in other forms.
+              </h2>
+            </div>
+            <div class="lg:col-span-4">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+                An exploration of visual language, material, identity and expression.
+              </p>
+            </div>
+          </div>
+
+          <!-- Flowing Editorial Gallery (Asymmetric, Varied Scales, No Uniform Cards) -->
+          <div class="flex flex-col gap-section-md md:gap-section-lg">
+
+            <!-- Row 1: Project 01 (Wide 8-col Left) & Project 02 (Tall 4-col Offset Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+              <!-- Project 01 — MAISON ÉLAN -->
+              <article class="lg:col-span-7 group">
+                <div class="flex items-end gap-gutter-md">
+                  <span data-design-text-token="mono-sm" class="hidden sm:block vertical-text font-mono text-mono-sm text-on-surface-variant uppercase pb-gutter-sm">FRAGRANCE / 01</span>
+                  <div class="flex-1 overflow-hidden bg-surface-container border border-outline-variant aspect-[4/3]">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDfKOXPsAyefUoZiww89fcKGcLFPLLFxB1_I0SAeB5AteHry6Pf6MABiDuWnPDjqOQWUSJY8ab8hGp4UNLRrNX9K64ydQiRDU5l1oIuzWbVUrALfkgNLwio9ZzZAyTW4c1zZBaufKoEHm05hjId6CIi0WERyxm3LzG7Ov8SurhzSx5xHmhX0dLnGg2wyLyndcWz3nBvRvQmHqOJqWKGb2aI1V7G3Od11YmPZVW9g4A-vUhrFZO6NAp0rRGeKncw" alt="Maison Élan sculptural glass perfume bottle on honed travertine stone" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                  </div>
+                </div>
+                <div class="sm:pl-gutter-xl pt-gutter-md flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+                  <div class="flex items-baseline gap-gutter-md">
+                    <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-accent-text tabular-nums">01</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                      MAISON ÉLAN
+                    </h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Luxury Fragrance Identity</span>
+                </div>
+                <p data-design-text-token="body-sm" class="sm:pl-gutter-xl font-body text-body-sm text-on-surface-variant pt-gutter-sm max-w-md">
+                  Sculptural perfume bottles, tactile linen packaging, and quiet editorial typography bathed in soft architectural shadows.
+                </p>
+              </article>
+
+              <!-- Project 02 — BOTANICA -->
+              <article class="lg:col-span-4 lg:col-start-9 lg:mt-section-sm group">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[3/4]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCd2WspWzfh1MOFm6Hxgp1ql_1Zi5KxEeYJTtZJaUirTEybvQM7H14SkuV-0OF8CBQ2Ad1vCG_ZTd4EvVvZklgm5-8k1adAhcOf5sDEgrE8KVNEtlefMT1iJ9MCAgbKj7SmriZygSBrUzgN36hXzvIk-z2a_sZGU_3i6akuXWqMyhkcnaFdhDc6udFn8lWcINbKXPbb52eHMh9B7-Yt3pcGAzK8DiNlY4QYIXomxY0Rq8J-qWYJlvS5RkoO" alt="Botanica organic skincare ceramic jar and amber glass bottle with dried botanicals" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                </div>
+                <div class="pt-gutter-md flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+                  <div class="flex items-baseline gap-gutter-md">
+                    <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-accent-text tabular-nums">02</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                      BOTANICA
+                    </h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Organic Skincare</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-sm">
+                  Botanical compositions, raw mineral textures, and minimalist apothecary vessels.
+                </p>
+              </article>
+            </div>
+
+            <!-- Row 2: Project 03 (Offset Center-Left 5-col) & Project 04 (Tall 6-col Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+              <!-- Project 03 — SUNDAY TABLE -->
+              <article class="lg:col-span-5 lg:col-start-2 group">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[4/3]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbT5y1MiiSuRP_PDs5vFj4KYYYQeI8_zYyJpYjp3ENUJH1k67X_Ry7-dTI57CZgivnxYkxhe3GWDmCUuFK9k6sZWpCZ7Vaac3MvK50ZY0SZ4oseLmIigngKNiayo6Zkw0RFDjpUySOuhxy6nuILcdLgLYv9UGswr14Vb_tuLlvNuMZA_7KT8V-uYKwx6ydHlEAbd4Nu-2VdIciULDFLVVJBu0F7cIqhUiMi55V3ZgrPjkBljQbOfwrC2naO53u" alt="Sunday Table art-directed stoneware ceramics, sourdough, and olive oil carafe" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                </div>
+                <div class="pt-gutter-md flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+                  <div class="flex items-baseline gap-gutter-md">
+                    <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-accent-text tabular-nums">03</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                      SUNDAY TABLE
+                    </h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Food &amp; Hospitality</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-sm">
+                  Art-directed table settings, warm Mediterranean light, and tactile printed menus.
+                </p>
+              </article>
+
+              <!-- Project 04 — ATELIER NOIR -->
+              <article class="lg:col-span-5 lg:col-start-8 group">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[3/4]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDU8FMJ0iMdIs_JD__z_VRwTpSiFbmLQyosXBxvTPIXtfjN_UD1A2QCnVyAO0lHtsZA1f_BcdOzhZbfdMwnBxIdq5ZM57oC2NSTBL26924_p3X9zZ6lOEGeydAibq3R0dZip4e4UH1qjxZO4hpSGJHwzGRjq8s6it0q0ylBY0i8NmPoH02uccB0OA3NYNc3H47L0T73wxgAd0sY8Qes5tuo5XIUf7cig6fHL-Db5HAXhrRGewRsdwX8eL9dxfdJpg" alt="Atelier Noir monochrome fashion editorial portrait in tailored black wool coat" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                </div>
+                <div class="pt-gutter-md flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+                  <div class="flex items-baseline gap-gutter-md">
+                    <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-accent-text tabular-nums">04</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                      ATELIER NOIR
+                    </h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Contemporary Fashion</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-sm">
+                  Monochrome fashion editorials, architectural silhouettes, and experimental typographic grids.
+                </p>
+              </article>
+            </div>
+
+            <!-- Row 3: Project 05 — COMMON GROUND (Near-Full Viewport Panoramic 11-col) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <article class="lg:col-span-11 group">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[16/9]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ4L9pBieVNVh5IeQzXFyd3kk0LwALAj1rAmBUjLMVAiSNmiRHqrqLte_3ymTOf4M6TRt37EtFBJ1apxA1kT-ZQE7dd__u9_dOh5KNsyKPLrxhga5pgaf0z1AdeyH-bK1YhAVksoUscLb_N6y1EB-Whk3gBUN5VyglyfNWZlXBW2biSZfi9z1_D5LZQbi4YrgmCGkAPmJix_SxUPu_MDciKDF2NfXFqh0zBEYVDsBxyAXcbNpw7JAwSHwM7RQL9w" alt="Common Ground contemporary interior with limewashed walls, oak bench, and natural light" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.03]">
+                </div>
+                <div class="pt-gutter-md grid grid-cols-1 md:grid-cols-12 gap-gutter-md border-b border-outline-variant pb-gutter-md items-baseline">
+                  <div class="md:col-span-5 flex items-baseline gap-gutter-md">
+                    <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-accent-text tabular-nums">05</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                      COMMON GROUND
+                    </h3>
+                  </div>
+                  <div class="md:col-span-4">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                      Contemporary interiors, natural materials, and human-centred spatial storytelling.
+                    </p>
+                  </div>
+                  <div class="md:col-span-3 md:text-right">
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Lifestyle &amp; Hospitality</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Row 4: Project 06 — OBJECT / 01 (Offset Right 7-col) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+              <article class="lg:col-span-7 lg:col-start-5 group">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[4/3]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBt5RFtbmW96YcMFnEI2NyDoFCCz6tCgsO5b1XxbaUzqy6Jnq8i34sH6U8CPk4St2a6p1jMj7iKAXb_E7rc00Q3YsrGeCygCFBOyawsCRjHgq34PZSDd6kCjDhclcnoBkhGGFXHuhF8sDQPglZJLl3TAyNN_DXILMMM1aoqZYLDXBPyp6556c_22EAMxXPTe4Wq8vDeOEnRXaRbLbNQzIKg7H_JZ8pdpzUGK8o-Oqew6kAp0f-xHvPBIz3_BA" alt="Object / 01 sculptural oak and boucle lounge chair against warm plaster wall" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-[1.04]">
+                </div>
+                <div class="pt-gutter-md flex items-baseline justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+                  <div class="flex items-baseline gap-gutter-md">
+                    <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-accent-text tabular-nums">06</span>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">
+                      OBJECT / 01
+                    </h3>
+                  </div>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Contemporary Furniture</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant pt-gutter-sm max-w-md">
+                  Sculptural furniture, geometric forms, and minimalist architectural product photography.
+                </p>
+              </article>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 07. STUDIO STATEMENT — TYPOGRAPHIC INTERLUDE -->
+      <section aria-labelledby="statement-heading" class="bg-surface-container px-page-margin md:px-page-margin-lg py-section-lg border-b border-outline">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-end">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface uppercase">
+              INTERLUDE — MANIFESTO 01
+            </span>
+            <h2 id="statement-heading" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase">
+              FORM FOLLOWS FEELING.<br>
+              <span class="italic font-normal text-accent-text">IDENTITY FOLLOWS</span><br>
+              INTENTION.
+            </h2>
+          </div>
+
+          <div class="lg:col-span-3 lg:col-start-10 flex flex-col gap-gutter-md">
+            <div class="overflow-hidden border border-outline aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc9XGso8nLBO3U_OHuM5TwkPScf9AjXRevSjH6PuB0ajW4t_NIUg_p3JynaXcB9AH-WhcWqtDbR6oZHCKdTbkO7cvArn-7WqQUzVh7nAVytxtbJBj5qM9B6tI3TNcIJ7A0Gp_KNrVkWN55fGDL-YfMy3sooZdxB9pTKdIqorceIChAF2tn0YMx5kkXKvTv-LHY4AJzeVDCW3dAynpoIsDLI9qQwKTpM8LbxNCum-x49LJ0VrtX3g8LfOii" alt="Macro detail of raw travertine stone edge and oxide red mineral pigment" class="w-full h-full object-cover">
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">
+              FIG. 02 — PIGMENT &amp; STONE
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. SERVICES — AN INTERACTIVE INDEX -->
+      <section id="services" aria-labelledby="services-heading" class="px-page-margin md:px-page-margin-lg py-section-md md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end mb-section-sm">
+            <div class="lg:col-span-8">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase block mb-gutter-sm">02 — CAPABILITIES INDEX</span>
+              <h2 id="services-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase">
+                What we make possible.
+              </h2>
+            </div>
+            <div class="lg:col-span-4 lg:text-right">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">Hover or tap an index entry</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-start">
+            <!-- Left: Editorial Index List -->
+            <div class="lg:col-span-7">
+              <ul id="services-index" class="divide-y divide-outline-variant border-t border-b border-outline-variant">
+
+                <li class="service-row py-gutter-lg cursor-pointer group" data-service-img="../../images/project_maison_elan.jpg" data-service-caption="01 / STRATEGY &amp; POSITIONING — Cultural research and brand architecture." data-service-alt="Maison Élan fragrance bottle">
+                  <button type="button" class="w-full text-left flex items-baseline justify-between gap-gutter-md" aria-expanded="true">
+                    <div class="flex items-baseline gap-gutter-lg">
+                      <span data-design-text-token="headline-md" class="font-display text-headline-md text-accent-text tabular-nums">01</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">Strategy &amp; Positioning</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-lg text-on-surface-variant group-hover:text-accent-text transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <div class="service-mobile-panel lg:hidden pt-gutter-md">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Cultural research, audience insight, and narrative architecture that anchor every creative choice.</p>
+                  </div>
+                </li>
+
+                <li class="service-row py-gutter-lg cursor-pointer group" data-service-img="../../images/project_atelier_noir.jpg" data-service-caption="02 / VISUAL IDENTITY — Cohesive visual worlds built with character." data-service-alt="Atelier Noir monochrome editorial">
+                  <button type="button" class="w-full text-left flex items-baseline justify-between gap-gutter-md" aria-expanded="false">
+                    <div class="flex items-baseline gap-gutter-lg">
+                      <span data-design-text-token="headline-md" class="font-display text-headline-md text-accent-text tabular-nums">02</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">Visual Identity</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-lg text-on-surface-variant group-hover:text-accent-text transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <div class="service-mobile-panel hidden lg:hidden pt-gutter-md">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Distinctive colour, proportion, and graphic languages crafted to endure beyond trends.</p>
+                  </div>
+                </li>
+
+                <li class="service-row py-gutter-lg cursor-pointer group" data-service-img="../../images/statement_detail.jpg" data-service-caption="03 / TYPOGRAPHY &amp; LOGOTYPES — Expressive wordmarks and custom lettering." data-service-alt="Travertine stone and oxide pigment detail">
+                  <button type="button" class="w-full text-left flex items-baseline justify-between gap-gutter-md" aria-expanded="false">
+                    <div class="flex items-baseline gap-gutter-lg">
+                      <span data-design-text-token="headline-md" class="font-display text-headline-md text-accent-text tabular-nums">03</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">Typography &amp; Logotypes</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-lg text-on-surface-variant group-hover:text-accent-text transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <div class="service-mobile-panel hidden lg:hidden pt-gutter-md">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bespoke wordmarks, monograms, and editorial type hierarchies with unmistakable voice.</p>
+                  </div>
+                </li>
+
+                <li class="service-row py-gutter-lg cursor-pointer group" data-service-img="../../images/project_botanica.jpg" data-service-caption="04 / PACKAGING &amp; PRINT — Tactile paper stocks, vessels, and unboxing." data-service-alt="Botanica skincare packaging">
+                  <button type="button" class="w-full text-left flex items-baseline justify-between gap-gutter-md" aria-expanded="false">
+                    <div class="flex items-baseline gap-gutter-lg">
+                      <span data-design-text-token="headline-md" class="font-display text-headline-md text-accent-text tabular-nums">04</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">Packaging &amp; Print</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-lg text-on-surface-variant group-hover:text-accent-text transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <div class="service-mobile-panel hidden lg:hidden pt-gutter-md">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Physical packaging, art books, and tactile print editions designed to be kept.</p>
+                  </div>
+                </li>
+
+                <li class="service-row py-gutter-lg cursor-pointer group" data-service-img="../../images/project_sunday_table.jpg" data-service-caption="05 / ART DIRECTION — Still-life styling and atmospheric photography." data-service-alt="Sunday Table food photography">
+                  <button type="button" class="w-full text-left flex items-baseline justify-between gap-gutter-md" aria-expanded="false">
+                    <div class="flex items-baseline gap-gutter-lg">
+                      <span data-design-text-token="headline-md" class="font-display text-headline-md text-accent-text tabular-nums">05</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">Art Direction</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-lg text-on-surface-variant group-hover:text-accent-text transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <div class="service-mobile-panel hidden lg:hidden pt-gutter-md">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Set design, photographic direction, and visual storytelling across campaigns.</p>
+                  </div>
+                </li>
+
+                <li class="service-row py-gutter-lg cursor-pointer group" data-service-img="../../images/project_object_01.jpg" data-service-caption="06 / BRAND SYSTEMS — Guidelines and digital systems built to scale." data-service-alt="Object / 01 sculptural furniture">
+                  <button type="button" class="w-full text-left flex items-baseline justify-between gap-gutter-md" aria-expanded="false">
+                    <div class="flex items-baseline gap-gutter-lg">
+                      <span data-design-text-token="headline-md" class="font-display text-headline-md text-accent-text tabular-nums">06</span>
+                      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface group-hover:text-accent-text transition-colors duration-state-change">Brand Systems</span>
+                    </div>
+                    <span class="material-symbols-outlined text-body-lg text-on-surface-variant group-hover:text-accent-text transition-colors duration-state-change" aria-hidden="true">arrow_outward</span>
+                  </button>
+                  <div class="service-mobile-panel hidden lg:hidden pt-gutter-md">
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Living design systems, digital flagships, and editorial guidelines for every touchpoint.</p>
+                  </div>
+                </li>
+
+              </ul>
+            </div>
+
+            <!-- Right: Desktop Hover-Reveal Visual Plate -->
+            <div class="hidden lg:block lg:col-span-5 sticky top-24">
+              <figure class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[4/5]">
+                  <img id="service-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDfKOXPsAyefUoZiww89fcKGcLFPLLFxB1_I0SAeB5AteHry6Pf6MABiDuWnPDjqOQWUSJY8ab8hGp4UNLRrNX9K64ydQiRDU5l1oIuzWbVUrALfkgNLwio9ZzZAyTW4c1zZBaufKoEHm05hjId6CIi0WERyxm3LzG7Ov8SurhzSx5xHmhX0dLnGg2wyLyndcWz3nBvRvQmHqOJqWKGb2aI1V7G3Od11YmPZVW9g4A-vUhrFZO6NAp0rRGeKncw" alt="Maison Élan fragrance bottle" class="w-full h-full object-cover transition-opacity duration-state-change ease-state-change">
+                </div>
+                <figcaption id="service-preview-caption" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">
+                  01 / STRATEGY &amp; POSITIONING — Cultural research and brand architecture.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09. STUDIO PHILOSOPHY — IMMERSIVE VISUAL SECTION -->
+      <section id="studio" aria-labelledby="philosophy-heading" class="px-page-margin md:px-page-margin-lg py-section-md md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Asymmetrical Large Photograph (Spans 8 cols) -->
+            <div class="lg:col-span-8 lg:col-start-1" data-parallax="-0.06">
+              <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[16/10]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCaH456j_7sdRTjxtHwVEp4gc-U0rx1NRKS1HgE44DNEEjKA57B699zU6ZFomqgFHgqN33nDcETChkA57xTEWpM5M2DyEj3jgI_9GtcegztN-YMNDMUD9yhRCVzW2wVGNPvpECq9NmFZw7E32a3BMCo8fs--A3jxpWMF7likdGisO6B-YWrr4JrbIYLrtLX4npfvmQbS7ZeW8Q75Iwf7OzaHhEQC7sNS2ICWI9XSiAg4DlgxS7xN7SL988uhA" alt="Architectural still life of limestone blocks, terracotta vessel, and plaster form" class="w-full h-full object-cover">
+              </div>
+            </div>
+
+            <!-- Offset Vertical Label -->
+            <div class="hidden lg:flex lg:col-span-1 justify-center pt-gutter-md">
+              <span data-design-text-token="mono-sm" class="vertical-text font-mono text-mono-sm text-on-surface-variant uppercase">
+                03 — STUDIO PHILOSOPHY
+              </span>
+            </div>
+
+            <!-- Overlapping / Offset Editorial Text Block -->
+            <div class="lg:col-span-7 lg:col-start-6 lg:-mt-section-sm bg-surface border border-outline-variant p-gutter-xl md:p-gutter-2xl flex flex-col gap-gutter-lg z-10">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase">ON MEANING &amp; PRESENCE</span>
+              <h2 id="philosophy-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase text-balance">
+                Design should mean something.
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                We believe the strongest identities are not simply seen. They are felt, remembered and experienced. Every detail has a role. Every decision creates meaning.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. CREATIVE PROCESS — SCROLL STORY -->
+      <section id="process" aria-labelledby="process-heading" class="px-page-margin md:px-page-margin-lg py-section-md md:py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase block mb-gutter-sm">04 — CREATIVE PROCESS</span>
+              <h2 id="process-heading" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase">
+                From thought to form.
+              </h2>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">SCROLL TIMELINE — 01 TO 04</span>
+          </div>
+
+          <!-- Scroll-Responsive Timeline Progress Bar -->
+          <div class="w-full h-px bg-outline-variant mb-section-sm relative">
+            <div id="process-progress-bar" class="h-0.5 bg-accent transition-transform duration-state-change" style="width: 35%;"></div>
+          </div>
+
+          <!-- Staggered Editorial Timeline -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+            <div class="md:col-span-3 flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-lg">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-accent-text tabular-nums leading-none">01</span>
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface uppercase">DISCOVER</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Understand the brand, its audience, ambitions and context.
+              </p>
+            </div>
+
+            <div class="md:col-span-3 md:mt-gutter-2xl flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-lg">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-accent-text tabular-nums leading-none">02</span>
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface uppercase">DEFINE</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Establish the strategic foundation and creative direction.
+              </p>
+            </div>
+
+            <div class="md:col-span-3 md:mt-section-sm flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-lg">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-accent-text tabular-nums leading-none">03</span>
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface uppercase">CREATE</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Translate ideas into visual identities and design systems.
+              </p>
+            </div>
+
+            <div class="md:col-span-3 md:mt-gutter-2xl flex flex-col gap-gutter-md border-l border-outline-variant pl-gutter-lg">
+              <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-accent-text tabular-nums leading-none">04</span>
+              <h3 data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface uppercase">DELIVER</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Bring everything together into a coherent, usable brand world.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. CONTACT — THE FINAL EDITORIAL FRAME -->
+      <section id="contact" aria-labelledby="contact-heading" class="px-page-margin md:px-page-margin-lg py-section-lg border-b border-outline-variant">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-end">
+
+          <div class="lg:col-span-8 flex flex-col gap-gutter-xl">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-2 h-2 rounded-full bg-accent inline-block shrink-0" aria-hidden="true"></span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase">Available for select commissions</span>
+            </div>
+
+            <h2 id="contact-heading" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase text-balance">
+              Let’s make something matter.
+            </h2>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
+              Have an idea that deserves a distinctive identity? We’d love to hear about it.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-xl pt-gutter-md">
+              <a href="mailto:hello@forma.test?subject=Commission%20Inquiry%20%E2%80%94%20FORMA%C2%AE%20Collective" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-md bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-none font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg">Start a project inquiry</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+              </a>
+
+              <a href="mailto:hello@forma.test" class="font-mono text-mono-sm text-on-surface underline underline-offset-4 hover:text-accent-text transition-colors duration-state-change">
+                <span data-design-text-token="mono-sm">hello@forma.test</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Echoes the Hero sculptural installation -->
+          <div class="lg:col-span-4">
+            <figure class="flex flex-col gap-gutter-sm">
+              <div class="overflow-hidden bg-surface-container border border-outline-variant aspect-[3/4]">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVnAtPvzcE22dDPrPsQ_OpOiqMp3vzbCujvn7erGkwqwQm6WV-K9LVE-Lqo2Yvl9O6KTRhe9qRG1FsqR6kBBuAuqLhb9Upt70EcTC5IAUFl_VXS9RUOdV1DpmrZl90Aqok6QPRbmPIKuDFPKDu1vh7SfIsfX1isN8fCDWSdqOS6FjpYKk9OGepITDKJJi4eG1X6N_DKxUcXboEQC4YlWTNuXqU1MOo7QfwoMI2lWij4COkxeJ0yo3qC90" alt="Sculpted dark bronze and oxide red ceramic vessel on pale sand limestone" class="w-full h-full object-cover">
+              </div>
+              <figcaption class="flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">PL. 08 — CLOSING ARTIFACT</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-accent-text uppercase">ISSUE 001</span>
+              </figcaption>
+            </figure>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 12. FOOTER — EDITORIAL COLOPHON -->
+    <footer class="px-page-margin md:px-page-margin-lg py-gutter-2xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-2xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl border-b border-outline-variant pb-gutter-2xl items-end">
+          <div class="md:col-span-6 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="headline-lg" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">FORMA® Collective</span>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant max-w-sm">
+              We give brands a form. Independent brand identity and creative direction studio.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">SECTIONS</span>
+            <ul class="flex items-center gap-gutter-lg">
+              <li><a href="#work" class="font-body text-body-sm text-on-surface hover:text-accent-text transition-colors duration-state-change"><span data-design-text-token="body-sm">Work</span></a></li>
+              <li><a href="#studio" class="font-body text-body-sm text-on-surface hover:text-accent-text transition-colors duration-state-change"><span data-design-text-token="body-sm">Studio</span></a></li>
+              <li><a href="#contact" class="font-body text-body-sm text-on-surface hover:text-accent-text transition-colors duration-state-change"><span data-design-text-token="body-sm">Contact</span></a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">ARCHIVE</span>
+            <ul class="flex items-center gap-gutter-lg">
+              <li><a href="#contact" class="font-body text-body-sm text-on-surface hover:text-accent-text transition-colors duration-state-change"><span data-design-text-token="body-sm">Instagram</span></a></li>
+              <li><a href="#contact" class="font-body text-body-sm text-on-surface hover:text-accent-text transition-colors duration-state-change"><span data-design-text-token="body-sm">Behance</span></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant uppercase">
+            © 2026 FORMA® COLLECTIVE — PRINTED DIGITALLY
+          </span>
+
+          <button id="back-to-top" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-sm border border-primary bg-transparent text-on-surface px-gutter-lg py-gutter-sm rounded-none font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+            <span data-design-text-token="label-lg">Back to top</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var overlay = document.getElementById('editorial-menu-overlay');
+      var openDesktop = document.getElementById('desktop-menu-open');
+      var openMobile = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('editorial-menu-close');
+      var overlayLinks = document.querySelectorAll('.overlay-link');
+      var railProgress = document.getElementById('rail-progress');
+      var processBar = document.getElementById('process-progress-bar');
+      var processSection = document.getElementById('process');
+      var backToTop = document.getElementById('back-to-top');
+
+      function openMenu() {
+        if (!overlay) return;
+        overlay.classList.remove('hidden');
+        if (openDesktop) openDesktop.setAttribute('aria-expanded', 'true');
+        if (openMobile) openMobile.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMenu() {
+        if (!overlay) return;
+        overlay.classList.add('hidden');
+        if (openDesktop) openDesktop.setAttribute('aria-expanded', 'false');
+        if (openMobile) openMobile.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openDesktop) openDesktop.addEventListener('click', openMenu);
+      if (openMobile) openMobile.addEventListener('click', openMenu);
+      if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+      overlayLinks.forEach(function (link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Services interactive hover (desktop) & tap expand (mobile)
+      var serviceRows = document.querySelectorAll('.service-row');
+      var previewImg = document.getElementById('service-preview-img');
+      var previewCaption = document.getElementById('service-preview-caption');
+
+      serviceRows.forEach(function (row) {
+        function activateDesktopPreview() {
+          var img = row.getAttribute('data-service-img');
+          var cap = row.getAttribute('data-service-caption');
+          var alt = row.getAttribute('data-service-alt');
+          if (previewImg && img) {
+            previewImg.src = img;
+            if (alt) previewImg.alt = alt;
+          }
+          if (previewCaption && cap) {
+            previewCaption.textContent = cap;
+          }
+        }
+
+        row.addEventListener('mouseenter', activateDesktopPreview);
+        row.addEventListener('click', function () {
+          activateDesktopPreview();
+          var panel = row.querySelector('.service-mobile-panel');
+          var btn = row.querySelector('button');
+          if (panel) {
+            var isHidden = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+          }
+        });
+      });
+
+      // Scroll progress for left rail & process timeline
+      window.addEventListener('scroll', function () {
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+        if (railProgress) {
+          railProgress.style.height = Math.max(12, Math.round(ratio * 100)) + '%';
+        }
+        if (processBar && processSection) {
+          var rect = processSection.getBoundingClientRect();
+          var progress = Math.min(1, Math.max(0.15, (window.innerHeight - rect.top) / (window.innerHeight + rect.height * 0.6)));
+          processBar.style.width = Math.round(progress * 100) + '%';
+        }
+      }, { passive: true });
+
+      if (backToTop) {
+        backToTop.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

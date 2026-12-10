@@ -1,0 +1,224 @@
+.processSection {
+  padding: clamp(3.5rem, 5.5vw, 5.75rem) var(--page-gutter);
+  border-bottom: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.headerRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .headerRow {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.stageCounter {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.progressTrack {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-hairline);
+  position: relative;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.progressFill {
+  position: absolute;
+  left: 0;
+  top: -1px;
+  height: 3px;
+  width: 100%;
+  background-color: var(--color-oxide);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Horizontal Scroll Viewport on Desktop, Vertical Timeline on Mobile */
+.trackViewport {
+  overflow: visible;
+}
+
+@media (min-width: 1024px) {
+  .trackViewport {
+    overflow: hidden;
+  }
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+@media (min-width: 1024px) {
+  .track {
+    flex-direction: row;
+    gap: 2.5rem;
+    width: max-content;
+    will-change: transform;
+  }
+}
+
+.stageCard {
+  position: relative;
+  border-left: 1px solid var(--border-hairline);
+  padding: 0.5rem 0 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 320ms var(--ease-state);
+}
+
+@media (min-width: 1024px) {
+  .stageCard {
+    width: clamp(320px, 31vw, 430px);
+    flex-shrink: 0;
+    padding: 1.5rem 1.75rem 1.75rem 2rem;
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface-elevated);
+  }
+
+  .stageCard:nth-child(2) {
+    margin-top: 2.5rem;
+  }
+
+  .stageCard:nth-child(3) {
+    margin-top: 1rem;
+  }
+
+  .stageCard:nth-child(4) {
+    margin-top: 3rem;
+  }
+}
+
+.stageCardActive {
+  border-color: var(--color-oxide);
+}
+
+.stageTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stageNum {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.75rem);
+  line-height: 0.9;
+  color: var(--text-accent);
+}
+
+.stageStepTag {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.stageTitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.stageDesc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.stageDetail {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.stageArtifact {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-accent);
+}
+
+.stageDots {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .stageDots {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+}
+
+.stageDot {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border-hairline);
+  background: transparent;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-fast) var(--ease-state),
+    color var(--dur-fast) var(--ease-state),
+    border-color var(--dur-fast) var(--ease-state);
+}
+
+.stageDotActive {
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
